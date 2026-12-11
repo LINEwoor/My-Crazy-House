@@ -33,6 +33,8 @@ InventoryQuest="*uid://dqaxq4r4gyywj"
 window/size/viewport_width=2560
 window/size/viewport_height=1440
 window/size/mode=4
+window/size/window_width_override=1920
+window/size/window_height_override=1080
 
 [editor_plugins]
 

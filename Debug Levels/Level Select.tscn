@@ -17,6 +17,8 @@
 [ext_resource type="Texture2D" uid="uid://cl1f0es61v533" path="res://LevelsProtatypes/5/5Preview.png" id="14_14s3s"]
 [ext_resource type="Texture2D" uid="uid://byl6ly4r6pwsm" path="res://LevelsProtatypes/forest/forestLevelPreview.png" id="16_sjuen"]
 [ext_resource type="PackedScene" uid="uid://dgm4qicfu8e16" path="res://LevelsProtatypes/forest/forestLevelProtatype.tscn" id="17_u287o"]
+[ext_resource type="Texture2D" uid="uid://150qvuk26pv1" path="res://LevelsProtatypes/1/Снимок экрана 2026-11-17 055122.png" id="18_2bc50"]
+[ext_resource type="PackedScene" uid="uid://eq28ha113okj" path="res://LevelsProtatypes/1/1.tscn" id="18_ficmb"]
 
 [sub_resource type="Resource" id="Resource_mfd78"]
 script = ExtResource("5_ftv24")
@@ -72,7 +74,15 @@ level_scene = ExtResource("17_u287o")
 custom_icon = ExtResource("16_sjuen")
 display_name = "Лес"
 description = "Переход через портал из комнаты в лес. Звездное небо это лишь текстура стен и потолка, которая подменяется на текстуру обоев, если приблизиться.
-[color=yellow]ПРИМ.: идея уровня. который отсылает к еще не вышедшему приквелу \"Хворост\", действия которого происходят в лесу."
+"
+metadata/_custom_type_script = "uid://bsucad0yukfk4"
+
+[sub_resource type="Resource" id="Resource_2bc50"]
+script = ExtResource("5_ftv24")
+level_scene = ExtResource("18_ficmb")
+custom_icon = ExtResource("18_2bc50")
+display_name = "Первый уровень"
+description = "Прототип первого уровня"
 metadata/_custom_type_script = "uid://bsucad0yukfk4"
 
 [node name="Control" type="Control" unique_id=193854991]
@@ -94,15 +104,16 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
 
-[node name="GridContainer" type="GridContainer" parent="." unique_id=509365684]
+[node name="GridContainer" type="HFlowContainer" parent="." unique_id=884472722]
 layout_mode = 1
-offset_left = 117.0
-offset_top = 88.0
-offset_right = 2397.0
-offset_bottom = 1218.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_constants/h_separation = 40
 theme_override_constants/v_separation = 40
-columns = 8
+metadata/_edit_use_anchors_ = true
 
 [node name="LevelItem8" parent="GridContainer" unique_id=1790405858 instance=ExtResource("2_trg3m")]
 layout_mode = 2
@@ -132,11 +143,6 @@ levelData = SubResource("Resource_pbe37")
 layout_mode = 2
 levelData = SubResource("Resource_3h3xf")
 
-[node name="Label" type="Label" parent="." unique_id=27509279]
-layout_mode = 0
-offset_left = 21.0
-offset_top = 12.0
-offset_right = 1263.0
-offset_bottom = 40.0
-theme_override_font_sizes/font_size = 20
-text = "Выбор уровней-протипов. Пока они не имеют геймплея, выступают скорее как тест механик и как идеи, чтобы не забыть."
+[node name="LevelItem9" parent="GridContainer" unique_id=1916415945 instance=ExtResource("2_trg3m")]
+layout_mode = 2
+levelData = SubResource("Resource_2bc50")

@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://dlp32eq6hs6e7"]
+
+[ext_resource type="PackedScene" uid="uid://c6nhdiwaaw5qo" path="res://PatrolTest/Zombie_T_pose.fbx" id="1_3fn7n"]
+[ext_resource type="Script" uid="uid://dcu04703k7coe" path="res://LevelsProtatypes/8/Enemy.gd" id="1_ctn2l"]
+[ext_resource type="Animation" uid="uid://bjd5l7sxr8g2l" path="res://PatrolTest/Animations/Idle.res" id="2_pi11k"]
+[ext_resource type="Animation" uid="uid://b5riv3tqrjcnm" path="res://PatrolTest/Animations/Miss.res" id="3_65pyi"]
+[ext_resource type="Animation" uid="uid://np6a7k8eclon" path="res://PatrolTest/Animations/Run.res" id="4_ctn2l"]
+[ext_resource type="Animation" uid="uid://b7hvq6qtjdl7e" path="res://PatrolTest/Animations/Zombie_run.res" id="5_ub3bt"]
+[ext_resource type="Animation" uid="uid://cntxb8ghlyagu" path="res://PatrolTest/Animations/Walking.res" id="6_ub3bt"]
+[ext_resource type="Script" uid="uid://dhoixmubv05e3" path="res://StateMachine/StateMachine.gd" id="8_6ubs5"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6ubs5"]
+_data = {
+&"Idle": ExtResource("2_pi11k"),
+&"Miss": ExtResource("3_65pyi"),
+&"Run": ExtResource("4_ctn2l"),
+&"Walking": ExtResource("6_ub3bt"),
+&"Zombie_run": ExtResource("5_ub3bt")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_w6ana"]
+animation = &"anims/Idle"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5c88n"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_w6ana"]
+states/Start/position = Vector2(177, 105)
+states/anims_Idle/node = SubResource("AnimationNodeAnimation_w6ana")
+states/anims_Idle/position = Vector2(416, 105)
+transitions = ["Start", "anims_Idle", SubResource("AnimationNodeStateMachineTransition_5c88n")]
+graph_offset = Vector2(-250, 10)
+
+[node name="Monster" type="Node3D" unique_id=534847737]
+script = ExtResource("1_ctn2l")
+
+[node name="Zombie_T_pose" parent="." unique_id=271389105 instance=ExtResource("1_3fn7n")]
+
+[node name="Skeleton3D" parent="Zombie_T_pose" index="0" unique_id=1743574168]
+bones/2/rotation = Quaternion(0.0023710835, -1.469372e-39, -2.823951e-39, 0.9999972)
+bones/3/rotation = Quaternion(-0.0063866195, 0, 1.216846e-39, 0.9999796)
+bones/13/rotation = Quaternion(-3.5079445e-13, -4.0435492e-11, 0.008726535, 0.9999619)
+bones/14/rotation = Quaternion(3.5340969e-28, 3.2311743e-27, 0, 1)
+bones/16/rotation = Quaternion(1.6306401e-16, 4.8572257e-17, 0, 1)
+bones/17/rotation = Quaternion(-2.6020852e-16, 1.540744e-33, 0, 1)
+bones/19/rotation = Quaternion(-8.827562e-18, 3.1945392e-21, 7.218955e-07, 1)
+bones/20/rotation = Quaternion(-3.9347556e-17, -1.1274439e-21, -2.5749418e-07, 1)
+bones/21/rotation = Quaternion(2.9281048e-06, -4.378868e-12, -1.4954614e-06, 1)
+bones/23/rotation = Quaternion(-5.937492e-06, -1.4676296e-12, 2.4718005e-07, 1)
+bones/24/rotation = Quaternion(3.417751e-06, 1.1586227e-11, 3.3900149e-06, 1)
+bones/25/rotation = Quaternion(5.7357574e-06, 4.4647692e-11, 7.784097e-06, 1)
+bones/27/rotation = Quaternion(-8.219122e-17, 1.6111087e-21, 3.7000862e-07, 1)
+bones/28/rotation = Quaternion(-1.5220238e-06, 2.033473e-12, -1.3360323e-06, 1)
+bones/29/rotation = Quaternion(3.503109e-06, -8.813113e-12, -2.5157976e-06, 1)
+bones/31/rotation = Quaternion(3.5340969e-28, 3.2311743e-27, 0, 1)
+bones/32/rotation = Quaternion(1.982039e-17, 1.3014491e-21, 2.9225262e-07, 1)
+bones/33/rotation = Quaternion(8.027912e-06, 1.3776419e-11, 1.7160651e-06, 1)
+bones/37/rotation = Quaternion(1.4628226e-15, 1.0243348e-16, -0.008726535, 0.9999619)
+bones/38/rotation = Quaternion(-2.888895e-34, -1.8488927e-32, 8.6736174e-19, 1)
+bones/43/rotation = Quaternion(-2.888895e-34, -1.8488927e-32, 8.6736174e-19, 1)
+bones/44/rotation = Quaternion(-2.888895e-34, -1.8488927e-32, 8.6736174e-19, 1)
+bones/45/rotation = Quaternion(-2.888895e-34, -1.8488927e-32, 8.6736174e-19, 1)
+bones/47/rotation = Quaternion(-2.888895e-34, -1.8488927e-32, 8.6736174e-19, 1)
+bones/48/rotation = Quaternion(-2.888895e-34, -1.8488927e-32, 8.6736174e-19, 1)
+bones/49/rotation = Quaternion(-2.888895e-34, -1.8488927e-32, 8.6736174e-19, 1)
+bones/51/rotation = Quaternion(-2.888895e-34, -1.8488927e-32, 8.6736174e-19, 1)
+bones/52/rotation = Quaternion(-9.940358e-05, -2.5634238e-22, 1.7347235e-18, 1)
+bones/55/rotation = Quaternion(-2.888895e-34, -1.8488927e-32, 8.6736174e-19, 1)
+bones/56/rotation = Quaternion(-2.888895e-34, -1.8488927e-32, 8.6736174e-19, 1)
+bones/57/rotation = Quaternion(-2.888895e-34, -1.8488927e-32, 8.6736174e-19, 1)
+
+[node name="AnimationPlayer" parent="Zombie_T_pose" index="1" unique_id=674120101]
+libraries/anims = SubResource("AnimationLibrary_6ubs5")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1426975733]
+root_node = NodePath("../Zombie_T_pose")
+tree_root = SubResource("AnimationNodeStateMachine_w6ana")
+anim_player = NodePath("../Zombie_T_pose/AnimationPlayer")
+
+[node name="StateMachine" type="Node" parent="." unique_id=97669934]
+script = ExtResource("8_6ubs5")
+metadata/_custom_type_script = "uid://dhoixmubv05e3"
+
+[editable path="Zombie_T_pose"]

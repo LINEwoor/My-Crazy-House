@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://dumhm2ua862n3"]
+
+[ext_resource type="Material" uid="uid://dlu1d11oy3b8e" path="res://Gridbox materials/gridboxes/gridbox_dark.tres" id="1_qrydu"]
+[ext_resource type="PackedScene" uid="uid://tu4bb2ym656r" path="res://Player/player.tscn" id="2_ih4nj"]
+
+[sub_resource type="Environment" id="Environment_yop8c"]
+ambient_light_source = 2
+ambient_light_color = Color(0.27387285, 0.27387273, 0.2738727, 1)
+ssr_enabled = true
+ssao_enabled = true
+ssil_enabled = true
+sdfgi_read_sky_light = false
+sdfgi_cascades = 8
+fog_mode = 1
+fog_density = 1.0
+fog_depth_end = 20.5
+
+[node name="Node3D" type="Node3D" unique_id=1700518093]
+
+[node name="Level" type="Node3D" parent="." unique_id=696340764]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Level" unique_id=2080883445]
+material_override = ExtResource("1_qrydu")
+use_collision = true
+size = Vector3(50, 1, 50)
+
+[node name="Env" type="Node3D" parent="." unique_id=1871596111]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Env" unique_id=1549705304]
+environment = SubResource("Environment_yop8c")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Env" unique_id=395792724]
+transform = Transform3D(1, 0, 0, 0, -0.009926081, 0.9999507, 0, -0.9999507, -0.009926081, 0, 13.519183, 0)
+
+[node name="Player" parent="." unique_id=1565813645 instance=ExtResource("2_ih4nj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4000001, 12.933239)

@@ -665,7 +665,7 @@ mesh = ExtResource("28_tvkoh")
 environment = SubResource("Environment_g4v7s")
 
 [node name="Player" parent="." unique_id=1565813645 instance=ExtResource("2_olqhf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 77.354515, 10.102957, 2.8095307)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.76284, 1.9428062, 11.249783)
 
 [node name="Chrouch_CollisionShape3D" parent="Player" index="3" unique_id=443398522]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.39509296, 0)
